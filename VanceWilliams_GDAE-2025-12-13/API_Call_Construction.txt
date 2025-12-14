@@ -1,0 +1,99 @@
+﻿The purpose of this document is to record the API calls we formulated to retrieve the data we used in our research. We are searching for records of ceramic objects created between 1700-1750. 
+
+
+
+
+# Cooper Hewitt Museum Design Museum
+Documentation: https://collection.cooperhewitt.org/api
+
+
+## Parameters  
+access_token: <access token>  
+department_id: 35347497 [Product Design and Decorative Arts]  
+tag: 68796971 [Ceramics]  
+per_page [maximum number of records per page]: 500
+
+
+## Call
+https://api.collection.cooperhewitt.org/rest/?method=cooperhewitt.search.objects&access_token=<access token>&department_id=35347497&tag_id=68796971&per_page=500 
+
+
+## Notes
+* Returned 128 records
+* Instances of the access token we used have been replaced with the text <access token>. Access tokens can be created by creating a free account on the Cooper Hewitt Museum’s website.  
+* Could not search by specific date because of the way that dates are recorded. We theorize that because dates in the majority of our records are recorded as strings (e.g. “ca. 1902”), the API does not interpret them correctly, possibly because it is searching for integers.
+* Separate code needed for randomization
+
+
+
+
+# Cleveland Museum of Art
+Documentation: https://openaccess-api.clevelandart.org/ 
+
+
+## Parameters  
+type: Ceramic   
+created_after: 1700   
+created_before: 1750   
+department: Decorative Art and Design   
+
+
+## Call 
+https://openaccess-api.clevelandart.org/api/artworks/?type=Ceramic&created_before=1750&created_after=1700&department=Decorative+Art+and+Design  
+
+
+## Notes  
+* Returned 264 records
+* Separate code needed for record randomization
+
+
+
+
+# Metropolitan Museum of Art
+Documentation: https://metmuseum.github.io/  
+
+
+## Parameters  
+q [Query Search]: Ceramic  
+departmentID: 12 [European Sculpture and Decorative Arts]  
+dateBegin: 1700  
+dateEnd: 1750  
+
+
+## Call  
+https://collectionapi.metmuseum.org/public/collection/v1/search?dateBegin=1700&dateEnd=1750&departmentID=12&q=Ceramic
+
+
+## Notes  
+* Returned 1786 records 
+* Separate code needed to retrieve full record information 
+* Separate code needed for randomization 
+* Could not use “medium” search function to search for ceramics, returned a 502 error. We contacted the Met’s staff regarding this error and they informed us that it is a known issue with the API that is currently not rectifiable. 
+
+
+
+
+# Victoria & Albert Museum
+Documentation: https://developers.vam.ac.uk/guide/v2/welcome.html 
+
+
+## Parameters
+id_category: THES48982  [Category: Ceramics]  
+id_collection: THES48594 [Collection: Ceramics Collection]   
+year_made_from: 1700  
+year_made_to: 1750  
+on_display_at: southken [South Kensington, the museum’s primary location]  
+response_format: prettyjson [JSON pretty print]  
+page_size [maximum number of records per page]: 100  
+random = 1 [true]  
+
+
+
+
+## Call
+https://api.vam.ac.uk/v2/objects/search?id_category=THES48982&id_collection=THES48594&year_made_from=1700&year_made_to=1750&on_display_at=southken&response_format=prettyjson&page_size=100&random=1
+
+
+## Notes
+* Returned 4505 records (limited to first random 100)
+* Separate code needed to retrieve full record information
